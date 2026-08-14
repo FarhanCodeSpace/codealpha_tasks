@@ -206,9 +206,9 @@ This repository is licensed under the **MIT License**. See the [LICENSE](LICENSE
 
 ## 👤 Author & Acknowledgments
 
-Developed as part of the **CodeAlpha Software Engineering Internship Program**.
+Developed as part of the **CodeAlpha Full Stack Development Internship Program**.
 
-- **Author**: Farhan (CodeAlpha Intern)
+- **Author**: Muhammad Farhan (CodeAlpha Intern)
 - **GitHub**: [github.com](https://github.com/)
 
 ---
