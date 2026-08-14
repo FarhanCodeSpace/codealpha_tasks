@@ -1,0 +1,189 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── CSS Custom Properties (Design Tokens) ──────────────────── */
+@layer base {
+  :root {
+    /* Light mode */
+    --background: 210 20% 98%;
+    --foreground: 220 20% 10%;
+    --surface-1: 0 0% 100%;
+    --surface-2: 210 20% 96%;
+    --surface-3: 210 16% 92%;
+    --border: 220 13% 88%;
+    --input: 220 13% 88%;
+    --ring: 192 91% 44%;
+    --primary: 192 91% 44%;
+    --primary-foreground: 0 0% 100%;
+    --muted: 210 20% 96%;
+    --muted-foreground: 220 10% 46%;
+    --accent: 192 91% 44%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+    --card: 0 0% 100%;
+    --card-foreground: 220 20% 10%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 20% 10%;
+  }
+
+  .dark {
+    --background: 222 47% 7%;
+    --foreground: 210 20% 95%;
+    --surface-1: 222 40% 10%;
+    --surface-2: 222 35% 13%;
+    --surface-3: 222 30% 17%;
+    --border: 220 20% 18%;
+    --input: 220 20% 18%;
+    --ring: 192 91% 44%;
+    --primary: 192 91% 44%;
+    --primary-foreground: 222 47% 7%;
+    --muted: 222 35% 13%;
+    --muted-foreground: 220 10% 56%;
+    --accent: 192 91% 44%;
+    --accent-foreground: 222 47% 7%;
+    --destructive: 0 63% 52%;
+    --destructive-foreground: 0 0% 100%;
+    --card: 222 40% 10%;
+    --card-foreground: 210 20% 95%;
+    --popover: 222 40% 10%;
+    --popover-foreground: 210 20% 95%;
+  }
+}
+
+/* ── Base Reset & Defaults ──────────────────────────────────── */
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-surface-3 rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-muted-foreground opacity-50;
+  }
+
+  /* Focus ring */
+  :focus-visible {
+    @apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-background;
+  }
+
+  /* Selection */
+  ::selection {
+    background: rgba(6, 182, 212, 0.25);
+    color: inherit;
+  }
+}
+
+/* ── Component Utilities ────────────────────────────────────── */
+@layer components {
+  /* Glass panel */
+  .glass {
+    @apply backdrop-blur-md bg-surface-1/80 border border-border/50 shadow-glass;
+  }
+
+  .glass-sm {
+    @apply backdrop-blur-sm bg-surface-1/60 border border-border/30;
+  }
+
+  /* Glow effects */
+  .glow-primary {
+    box-shadow: 0 0 30px rgba(6, 182, 212, 0.25);
+  }
+
+  /* Skeleton loader */
+  .skeleton {
+    @apply bg-surface-2 rounded animate-shimmer;
+    background-image: linear-gradient(
+      90deg,
+      hsl(var(--surface-2)) 25%,
+      hsl(var(--surface-3)) 50%,
+      hsl(var(--surface-2)) 75%
+    );
+    background-size: 200% 100%;
+  }
+
+  /* Video tile */
+  .video-tile {
+    @apply relative rounded-xl overflow-hidden bg-surface-2 aspect-video;
+  }
+
+  .video-tile.speaking {
+    @apply ring-2 ring-speaking animate-pulse-ring;
+  }
+
+  /* Control button */
+  .control-btn {
+    @apply relative flex items-center justify-center rounded-full w-12 h-12 
+           glass transition-all duration-200 hover:scale-105 
+           hover:bg-surface-2 hover:shadow-glow-sm
+           focus-visible:ring-2 focus-visible:ring-ring;
+  }
+
+  .control-btn.active {
+    @apply bg-primary text-primary-foreground shadow-glow-sm;
+  }
+
+  .control-btn.danger {
+    @apply bg-destructive text-destructive-foreground hover:bg-destructive/90;
+  }
+
+  /* Input field */
+  .nexus-input {
+    @apply w-full px-4 py-3 rounded-lg bg-surface-2 border border-border
+           text-foreground placeholder:text-muted-foreground
+           transition-all duration-200
+           focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary;
+  }
+
+  /* Primary button */
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg
+           bg-primary text-primary-foreground font-medium
+           transition-all duration-200
+           hover:bg-primary-600 hover:shadow-glow-sm hover:scale-[1.02]
+           active:scale-[0.98]
+           disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100;
+  }
+
+  /* Secondary button */
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg
+           bg-surface-2 text-foreground font-medium border border-border
+           transition-all duration-200
+           hover:bg-surface-3 hover:border-primary/50
+           active:scale-[0.98]
+           disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  /* Card */
+  .card {
+    @apply rounded-xl bg-card border border-border shadow-card
+           transition-shadow duration-200 hover:shadow-card-hover;
+  }
+
+  /* Avatar */
+  .avatar-ring {
+    @apply ring-2 ring-primary/40 ring-offset-2 ring-offset-background;
+  }
+}
